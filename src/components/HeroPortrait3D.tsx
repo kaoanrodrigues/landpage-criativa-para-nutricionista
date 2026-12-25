@@ -36,14 +36,14 @@ export const HeroPortrait3D: React.FC<HeroPortrait3DProps> = ({ imageSrc, alt })
       ref={containerRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="relative mx-auto flex w-full max-w-[440px] flex-col items-center select-none md:max-w-[480px]"
+      className="relative mx-auto flex w-full max-w-[520px] flex-col items-center select-none md:max-w-[560px]"
     >
       {/* Palco aberto sem bordas nem caixa — o recorte se funde direto ao fundo branco */}
-      <div className="relative flex w-full items-end justify-center overflow-visible pt-2">
+      <div className="relative flex w-full items-end justify-center overflow-visible pt-1">
         {/* Corte geométrico orgânico/minimalista bem leve por trás (camada de profundidade) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-4 bottom-2 top-8 transition-transform duration-500 ease-out will-change-transform sm:inset-x-6"
+          className="pointer-events-none absolute inset-x-1 bottom-2 top-5 transition-transform duration-500 ease-out will-change-transform sm:inset-x-4"
           style={{
             transform: `translate3d(${(-offset.x * 8).toFixed(1)}px, ${(-offset.y * 6).toFixed(1)}px, 0)`,
           }}
@@ -71,7 +71,7 @@ export const HeroPortrait3D: React.FC<HeroPortrait3DProps> = ({ imageSrc, alt })
 
         {/* Foto recortada (Cutout PNG transparente) com parallax 3D sutil e fade na base */}
         <div
-          className="relative z-10 w-full max-w-[370px] transition-transform duration-300 ease-out will-change-transform md:max-w-[420px]"
+          className="relative z-10 w-full max-w-[460px] transition-transform duration-300 ease-out will-change-transform md:max-w-[500px]"
           style={{
             transform: `perspective(1100px) translate3d(${(offset.x * 5).toFixed(1)}px, ${(offset.y * 3).toFixed(1)}px, 0) rotateX(${(-offset.y * 2.2).toFixed(2)}deg) rotateY(${(offset.x * 2.8).toFixed(2)}deg)`,
           }}
@@ -81,7 +81,7 @@ export const HeroPortrait3D: React.FC<HeroPortrait3DProps> = ({ imageSrc, alt })
             alt={alt}
             loading="eager"
             decoding="async"
-            className="mx-auto max-h-[68vh] w-full object-contain object-bottom"
+            className="mx-auto max-h-[54vh] w-full object-contain object-bottom sm:max-h-[64vh] md:max-h-[70vh]"
             style={{
               maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
               WebkitMaskImage:
@@ -92,8 +92,8 @@ export const HeroPortrait3D: React.FC<HeroPortrait3DProps> = ({ imageSrc, alt })
       </div>
 
       {/* Legenda limpa e centralizada abaixo da foto */}
-      <div className="relative z-20 -mt-1 flex w-full items-center justify-center border-t border-slate-200/80 pt-2.5 text-center text-[9.5px] font-semibold leading-tight text-slate-700 sm:pt-4 sm:text-[13px]">
-        <span className="inline-flex items-center gap-1 sm:gap-2">
+      <div className="relative z-20 -mt-1 flex w-full items-center justify-center border-t border-slate-200/80 px-1 pt-2.5 text-center text-[9.5px] font-semibold leading-snug text-slate-700 sm:pt-4 sm:text-[13px]">
+        <span className="flex items-center justify-center gap-1 text-balance sm:gap-2">
           <GraduationCap
             className="h-3 w-3 shrink-0 text-[#0B3F8A] sm:h-4 sm:w-4"
             aria-hidden="true"

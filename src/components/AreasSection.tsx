@@ -106,14 +106,16 @@ const TiltAreaCard: React.FC<{ item: AreaItem }> = ({ item }) => {
   );
 };
 
-export const AreasSection: React.FC = () => {
+export const AreasSection: React.FC<{ inModal?: boolean }> = ({
+  inModal = false,
+}) => {
   return (
     <section
       id="areas"
       aria-labelledby="areas-heading"
-      className="relative py-20 sm:py-28"
+      className={inModal ? 'relative py-6 sm:py-8' : 'relative py-20 sm:py-28'}
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+      <div className={inModal ? 'px-5 sm:px-7' : 'mx-auto max-w-6xl px-5 sm:px-6 lg:px-8'}>
         <div className="gsap-reveal max-w-2xl">
           <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#1557B0]">
             <span className="h-2 w-2 rounded-full bg-[#8CC63F]" />

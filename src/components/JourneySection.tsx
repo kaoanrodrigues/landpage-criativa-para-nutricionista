@@ -56,12 +56,16 @@ const JOURNEY_TIERS: JourneyTier[] = [
   },
 ];
 
-export const JourneySection: React.FC = () => {
+export const JourneySection: React.FC<{ inModal?: boolean }> = ({
+  inModal = false,
+}) => {
   return (
     <section
       id="acompanhamento"
       aria-labelledby="journey-heading"
-      className="relative overflow-hidden bg-[#0B3F8A] py-20 text-white sm:py-28"
+      className={`relative overflow-hidden bg-[#0B3F8A] text-white ${
+        inModal ? 'py-6 sm:py-8' : 'py-20 sm:py-28'
+      }`}
     >
       {/* Marca d'água vetorial oficial (laranja + folha) no estilo da capa do PDF */}
       <BrandWatermark
@@ -73,7 +77,11 @@ export const JourneySection: React.FC = () => {
         color="currentColor"
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+      <div
+        className={`relative z-10 ${
+          inModal ? 'px-5 sm:px-7' : 'mx-auto max-w-6xl px-5 sm:px-6 lg:px-8'
+        }`}
+      >
         <div className="gsap-reveal max-w-2xl">
           <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#E9F6D6] backdrop-blur-sm">
             <span className="h-1.5 w-1.5 rounded-full bg-[#8CC63F]" />

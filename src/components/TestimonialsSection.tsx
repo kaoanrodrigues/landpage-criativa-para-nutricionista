@@ -75,14 +75,18 @@ const TESTIMONIALS: TestimonialItem[] = [
   },
 ];
 
-export const TestimonialsSection: React.FC = () => {
+export const TestimonialsSection: React.FC<{ inModal?: boolean }> = ({
+  inModal = false,
+}) => {
   return (
     <section
       id="depoimentos"
       aria-labelledby="depoimentos-heading"
-      className="relative border-t border-slate-200/75 bg-[#F8FAFC] py-20 sm:py-24"
+      className={`relative bg-[#F8FAFC] ${
+        inModal ? 'py-6 sm:py-8' : 'border-t border-slate-200/75 py-20 sm:py-24'
+      }`}
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+      <div className={inModal ? 'px-5 sm:px-7' : 'mx-auto max-w-6xl px-5 sm:px-6 lg:px-8'}>
         <div className="gsap-reveal flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
             <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#1557B0]">

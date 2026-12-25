@@ -63,14 +63,16 @@ const FEATURED_POSTS = [
   },
 ];
 
-export const InstagramBento: React.FC = () => {
+export const InstagramBento: React.FC<{ inModal?: boolean }> = ({
+  inModal = false,
+}) => {
   return (
     <section
       id="vitrine"
       aria-labelledby="vitrine-heading"
-      className="relative py-20 sm:py-28"
+      className={inModal ? 'relative py-6 sm:py-8' : 'relative py-20 sm:py-28'}
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+      <div className={inModal ? 'px-5 sm:px-7' : 'mx-auto max-w-6xl px-5 sm:px-6 lg:px-8'}>
         {/* Cabeçalho estilo perfil verificado */}
         <div className="gsap-reveal flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
