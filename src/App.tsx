@@ -267,18 +267,6 @@ export function App() {
                   </strong>{' '}
                   sem dietas genéricas. Ciência, ética e personalização para a sua rotina.
                 </p>
-
-                <div className="gsap-hero-stagger mt-3.5 sm:mt-5 md:mt-6">
-                  <a
-                    href={buildWhatsAppUrl(WHATSAPP_MESSAGES.hero)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="tactile-btn inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#0B3F8A] px-2.5 py-2.5 text-[10px] font-bold whitespace-nowrap text-white shadow-[0_14px_28px_-10px_rgba(11,63,138,0.5)] hover:bg-[#1557B0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3F8A] focus-visible:ring-offset-2 sm:w-auto sm:gap-2 sm:rounded-2xl sm:px-5 sm:py-3 sm:text-sm md:px-6 md:py-3.5"
-                  >
-                    <WhatsAppIcon className="h-3.5 w-3.5 shrink-0 text-[#8CC63F] sm:h-4 sm:w-4" />
-                    <span>Agendar Consulta</span>
-                  </a>
-                </div>
               </div>
 
               {/* Coluna Direita: Foto Recortada Maior e Mais Imponente */}
